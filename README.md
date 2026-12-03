@@ -1,26 +1,34 @@
-# Food Ordering App 🍔
+# BiteBox — Food Ordering App 🍔
 
-A modern food ordering mobile application built with React Native and Expo.
+A modern food ordering mobile application built with **React Native + Expo**. BiteBox lets users discover dishes, search the menu, manage a basket, check out, and review placed orders.
 
-## Features
-- Browse food categories and popular dishes
-- Search meals by name
-- View meal details and add items to the cart
-- Update quantities and calculate totals
-- Place an order with a simple checkout flow
-- View order confirmation and order history
+## Current features
+- Home screen with food categories and featured dishes
+- Search by dish or restaurant name
+- Food detail sheet with description, rating, and price
+- Add to cart, increase/decrease quantities, and remove items
+- Automatic subtotal, delivery fee, and total calculation
+- Checkout with delivery address and payment-method selection
+- Order confirmation and local order history
+- Editable customer profile and delivery address
+- Responsive layouts built with React Native components
 
-## Tech Stack
+## Tech stack
 - React Native
-- Expo
+- Expo SDK 54
 - JavaScript
-- React Navigation (planned)
+- React Hooks and component state
 
-## Getting Started
+## Run locally
 ```bash
 npm install
 npx expo start
 ```
 
-## Project Status
-🚧 Under active development — first build in progress.
+Then scan the QR code with Expo Go, or press `a` for Android / `i` for iOS in the Expo terminal.
+
+## Demo notes
+This is currently a front-end portfolio project. Cart, profile, and order data are held in app state and reset when the app reloads. No live payment gateway, authentication, backend, or restaurant API is connected yet.
+
+## Project status
+🚧 Day 1 build in progress.
