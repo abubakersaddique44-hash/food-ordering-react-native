@@ -1,34 +1,45 @@
 # BiteBox — Food Ordering App 🍔
 
-A modern food ordering mobile application built with **React Native + Expo**. BiteBox lets users discover dishes, search the menu, manage a basket, check out, and review placed orders.
+BiteBox is a beginner-friendly food ordering mobile app built with **React Native and Expo**. Users can browse a small food menu, view dish details, add items to a cart, and place a demo order.
 
-## Current features
-- Home screen with food categories and featured dishes
-- Search by dish or restaurant name
-- Food detail sheet with description, rating, and price
-- Add to cart, increase/decrease quantities, and remove items
+## Features
+
+- Home screen with food categories and popular dishes
+- Search dishes by food or restaurant name
+- Filter the menu by category
+- View food details, descriptions, ratings, and prices
+- Add food to the cart
+- Increase, decrease, or remove cart quantities
 - Automatic subtotal, delivery fee, and total calculation
-- Checkout with delivery address and payment-method selection
-- Order confirmation and local order history
-- Editable customer profile and delivery address
-- Responsive layouts built with React Native components
+- Checkout with customer name, delivery address, and payment-method selection
+- Basic order confirmation and order history
+- Profile screen to edit customer name and delivery address
+- Empty states for cart, orders, and search results
 
-## Tech stack
+## Built with
+
 - React Native
 - Expo SDK 54
 - JavaScript
-- React Hooks and component state
+- React Hooks (`useState` and `useMemo`)
 
-## Run locally
+## Run the project
+
+Make sure Node.js is installed, then run:
+
 ```bash
 npm install
 npx expo start
 ```
 
-Then scan the QR code with Expo Go, or press `a` for Android / `i` for iOS in the Expo terminal.
+Open the project with Expo Go by scanning the QR code, or use the Expo terminal shortcuts to launch an available emulator.
 
-## Demo notes
-This is currently a front-end portfolio project. Cart, profile, and order data are held in app state and reset when the app reloads. No live payment gateway, authentication, backend, or restaurant API is connected yet.
+## Current project scope
 
-## Project status
-🚧 Day 1 build in progress.
+This repository contains a **front-end portfolio/demo application**. Menu data is stored in a simple JavaScript array, while cart, profile, and order information is managed with React state. This means that the information resets when the app is reloaded.
+
+The project does not currently include a backend, user authentication, live restaurant data, persistent database, or real payment processing. The payment choices are for demonstration only.
+
+## Learning focus
+
+The app is intentionally kept simple so a beginner can understand and explain its components, props, state, event handling, list rendering, conditional rendering, and basic calculations.
