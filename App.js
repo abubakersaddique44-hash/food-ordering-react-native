@@ -91,6 +91,10 @@ export default function App() {
   };
   const placeOrder = () => {
     if (!cartCount) return;
+    if (!customerName.trim()) {
+      Alert.alert('Name required', 'Please enter your name before placing the order.');
+      return;
+    }
     if (!address.trim()) {
       Alert.alert('Delivery address required', 'Please enter your delivery address.');
       return;
@@ -99,6 +103,7 @@ export default function App() {
       id: 'BB' + Date.now().toString().slice(-7),
       items: cartItems,
       total,
+      customerName,
       date: new Date().toLocaleString(),
       status: 'Confirmed',
       address,
@@ -200,6 +205,7 @@ export default function App() {
           <View key={order.id} style={styles.orderCard}>
             <View style={styles.orderTop}><Text style={styles.orderId}>Order #{order.id}</Text><Text style={styles.statusPill}>{order.status}</Text></View>
             <Text style={styles.orderDate}>{order.date}</Text>
+            <Text style={styles.orderDate}>Customer: {order.customerName}</Text>
             <Text style={styles.orderItems}>{order.items.map((i) => i.name + ' × ' + i.qty).join(', ')}</Text>
             <View style={styles.summaryDivider} />
             <View style={styles.orderBottom}><Text style={styles.foodPrice}>{money(order.total)}</Text><Text style={styles.orderPayment}>{order.payment}</Text></View>
@@ -269,6 +275,8 @@ export default function App() {
           <View style={styles.checkoutSheet}>
             <View style={styles.sheetHandle} />
             <View style={styles.checkoutHeading}><Text style={styles.pageTitle}>Checkout</Text><Pressable onPress={() => setCheckoutVisible(false)}><Text style={styles.modalCloseText}>✕</Text></Pressable></View>
+            <Text style={styles.inputLabel}>Customer name</Text>
+            <TextInput value={customerName} onChangeText={setCustomerName} style={styles.formInput} placeholder="Enter your name" />
             <Text style={styles.inputLabel}>Delivery address</Text>
             <TextInput value={address} onChangeText={setAddress} style={styles.formInput} multiline />
             <Text style={styles.inputLabel}>Payment method</Text>
