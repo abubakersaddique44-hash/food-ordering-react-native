@@ -206,6 +206,7 @@ export default function App() {
             <View style={styles.orderTop}><Text style={styles.orderId}>Order #{order.id}</Text><Text style={styles.statusPill}>{order.status}</Text></View>
             <Text style={styles.orderDate}>{order.date}</Text>
             <Text style={styles.orderDate}>Customer: {order.customerName}</Text>
+            <Text style={styles.orderDate}>Delivery to: {order.address}</Text>
             <Text style={styles.orderItems}>{order.items.map((i) => i.name + ' × ' + i.qty).join(', ')}</Text>
             <View style={styles.summaryDivider} />
             <View style={styles.orderBottom}><Text style={styles.foodPrice}>{money(order.total)}</Text><Text style={styles.orderPayment}>{order.payment}</Text></View>
