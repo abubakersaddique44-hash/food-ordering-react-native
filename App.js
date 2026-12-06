@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Alert, Modal, Platform, Pressable, ScrollView, StatusBar,
+  Alert, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StatusBar,
   StyleSheet, Text, TextInput, View
 } from 'react-native';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
@@ -89,6 +89,13 @@ export default function App() {
       return next;
     });
   };
+  const clearCart = () => {
+    Alert.alert('Clear cart?', 'Remove all items from your cart?', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Clear cart', style: 'destructive', onPress: () => setCart({}) }
+    ]);
+  };
+
   const placeOrder = () => {
     if (!cartCount) return;
     if (!customerName.trim()) {
@@ -184,7 +191,7 @@ export default function App() {
             </View>
           ))}
           <View style={styles.summaryCard}>
-            <Text style={styles.summaryTitle}>Order summary</Text>
+            <View style={styles.summaryHeader}><Text style={styles.summaryTitle}>Order summary</Text><Pressable onPress={clearCart}><Text style={styles.clearCartText}>Clear cart</Text></Pressable></View>
             <SummaryRow label="Subtotal" value={money(subtotal)} />
             <SummaryRow label="Delivery fee" value={money(delivery)} />
             <View style={styles.summaryDivider} />
@@ -259,6 +266,7 @@ export default function App() {
       <Modal visible={!!selectedFood} animationType="slide" transparent onRequestClose={() => setSelectedFood(null)}>
         <View style={styles.modalBackdrop}>
           <View style={styles.detailSheet}>
+            <ScrollView showsVerticalScrollIndicator={false}>
             <Pressable style={styles.modalClose} onPress={() => setSelectedFood(null)}><Text style={styles.modalCloseText}>✕</Text></Pressable>
             {selectedFood && <>
               <View style={[styles.detailArt, { backgroundColor: selectedFood.color }]}><Text style={styles.detailEmoji}>{selectedFood.emoji}</Text></View>
@@ -267,12 +275,14 @@ export default function App() {
               <Text style={styles.detailDescription}>{selectedFood.description}</Text>
               <View style={styles.detailFooter}><Text style={styles.detailPrice}>{money(selectedFood.price)}</Text><Pressable style={styles.addButton} onPress={() => { addToCart(selectedFood); setSelectedFood(null); }}><Text style={styles.primaryButtonText}>Add to cart  ＋</Text></Pressable></View>
             </>}
+            </ScrollView>
           </View>
         </View>
       </Modal>
 
       <Modal visible={checkoutVisible} animationType="slide" transparent onRequestClose={() => setCheckoutVisible(false)}>
         <View style={styles.modalBackdrop}>
+          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.keyboardAvoider}>
           <View style={styles.checkoutSheet}>
             <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
             <View style={styles.sheetHandle} />
@@ -288,6 +298,7 @@ export default function App() {
             <Text style={styles.secureNote}>🔒 Your order details stay on this device in this demo.</Text>
             </ScrollView>
           </View>
+          </KeyboardAvoidingView>
         </View>
       </Modal>
     </View>
@@ -384,6 +395,8 @@ const styles = StyleSheet.create({
   qtyNumber: { color: COLORS.ink, fontSize: 11, fontWeight: '900' },
   summaryCard: { backgroundColor: COLORS.white, borderRadius: 16, padding: 16, marginTop: 10, borderWidth: 1, borderColor: COLORS.line },
   summaryTitle: { color: COLORS.ink, fontSize: 14, fontWeight: '900', marginBottom: 13 },
+  summaryHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  clearCartText: { color: COLORS.orange, fontSize: 10, fontWeight: '900' },
   summaryRow: { flexDirection: 'row', justifyContent: 'space-between', marginVertical: 6 },
   summaryLabel: { color: COLORS.muted, fontSize: 11 },
   summaryValue: { color: COLORS.ink, fontSize: 11, fontWeight: '700' },
@@ -406,7 +419,7 @@ const styles = StyleSheet.create({
   formInput: { backgroundColor: '#FAF9F7', borderWidth: 1, borderColor: COLORS.line, borderRadius: 11, padding: 12, fontSize: 11, color: COLORS.ink, minHeight: 44, textAlignVertical: 'top' },
   profileFoot: { color: COLORS.muted, textAlign: 'center', fontSize: 9, marginTop: 23 },
   modalBackdrop: { flex: 1, backgroundColor: 'rgba(20,18,16,0.48)', justifyContent: 'flex-end' },
-  detailSheet: { backgroundColor: COLORS.white, borderTopLeftRadius: 25, borderTopRightRadius: 25, padding: 20, paddingBottom: 32 },
+  detailSheet: { backgroundColor: COLORS.white, borderTopLeftRadius: 25, borderTopRightRadius: 25, padding: 20, paddingBottom: 32, maxHeight: '90%' },
   modalClose: { alignSelf: 'flex-end', width: 30, height: 30, borderRadius: 10, backgroundColor: '#F5F3F1', alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
   modalCloseText: { color: COLORS.ink, fontSize: 15, fontWeight: '700' },
   detailArt: { height: 180, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
@@ -418,6 +431,7 @@ const styles = StyleSheet.create({
   detailPrice: { color: COLORS.ink, fontSize: 18, fontWeight: '900' },
   addButton: { backgroundColor: COLORS.orange, borderRadius: 13, paddingHorizontal: 17, paddingVertical: 14 },
   checkoutSheet: { backgroundColor: COLORS.white, borderTopLeftRadius: 25, borderTopRightRadius: 25, padding: 21, paddingBottom: 30, maxHeight: '90%' },
+  keyboardAvoider: { width: '100%', justifyContent: 'flex-end' },
   sheetHandle: { width: 42, height: 4, borderRadius: 3, backgroundColor: '#E4E1DE', alignSelf: 'center', marginBottom: 15 },
   checkoutHeading: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 9 },
   paymentOption: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10 },
