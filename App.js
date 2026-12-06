@@ -103,10 +103,10 @@ export default function App() {
       id: 'BB' + Date.now().toString().slice(-7),
       items: cartItems,
       total,
-      customerName,
+      customerName: customerName.trim(),
       date: new Date().toLocaleString(),
       status: 'Confirmed',
-      address,
+      address: address.trim(),
       payment
     };
     setOrders((old) => [order, ...old]);
