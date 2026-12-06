@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Alert, Image, Modal, Platform, Pressable, ScrollView, StatusBar,
+  Alert, Modal, Platform, Pressable, ScrollView, StatusBar,
   StyleSheet, Text, TextInput, View
 } from 'react-native';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
@@ -139,7 +139,7 @@ export default function App() {
           <Text style={styles.bannerPill}>BITEBOX SPECIAL</Text>
           <Text style={styles.bannerTitle}>Good food.{ '\n' }Good mood.</Text>
           <Text style={styles.bannerSub}>Your first order deserves a treat!</Text>
-          <View style={styles.bannerButton}><Text style={styles.bannerButtonText}>Explore menu  →</Text></View>
+          <Pressable style={styles.bannerButton} onPress={() => { setCategory("All"); setSearch(""); }}><Text style={styles.bannerButtonText}>Explore menu  →</Text></Pressable>
         </View>
         <Text style={styles.bannerEmoji}>🍔</Text>
         <View style={styles.bannerCircle} />
@@ -274,6 +274,7 @@ export default function App() {
       <Modal visible={checkoutVisible} animationType="slide" transparent onRequestClose={() => setCheckoutVisible(false)}>
         <View style={styles.modalBackdrop}>
           <View style={styles.checkoutSheet}>
+            <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
             <View style={styles.sheetHandle} />
             <View style={styles.checkoutHeading}><Text style={styles.pageTitle}>Checkout</Text><Pressable onPress={() => setCheckoutVisible(false)}><Text style={styles.modalCloseText}>✕</Text></Pressable></View>
             <Text style={styles.inputLabel}>Customer name</Text>
@@ -285,6 +286,7 @@ export default function App() {
             <View style={styles.summaryCard}><SummaryRow label="Subtotal" value={money(subtotal)} /><SummaryRow label="Delivery fee" value={money(delivery)} /><View style={styles.summaryDivider} /><SummaryRow label="Total to pay" value={money(total)} bold /></View>
             <Pressable style={styles.primaryButton} onPress={placeOrder}><Text style={styles.primaryButtonText}>Place order · {money(total)}</Text></Pressable>
             <Text style={styles.secureNote}>🔒 Your order details stay on this device in this demo.</Text>
+            </ScrollView>
           </View>
         </View>
       </Modal>
@@ -415,7 +417,7 @@ const styles = StyleSheet.create({
   detailFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 21 },
   detailPrice: { color: COLORS.ink, fontSize: 18, fontWeight: '900' },
   addButton: { backgroundColor: COLORS.orange, borderRadius: 13, paddingHorizontal: 17, paddingVertical: 14 },
-  checkoutSheet: { backgroundColor: COLORS.white, borderTopLeftRadius: 25, borderTopRightRadius: 25, padding: 21, paddingBottom: 30 },
+  checkoutSheet: { backgroundColor: COLORS.white, borderTopLeftRadius: 25, borderTopRightRadius: 25, padding: 21, paddingBottom: 30, maxHeight: '90%' },
   sheetHandle: { width: 42, height: 4, borderRadius: 3, backgroundColor: '#E4E1DE', alignSelf: 'center', marginBottom: 15 },
   checkoutHeading: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 9 },
   paymentOption: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10 },
