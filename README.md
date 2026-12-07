@@ -16,7 +16,8 @@ BiteBox is a beginner-friendly food ordering mobile app built with **React Nativ
 - Keyboard-aware checkout layout for easier form entry
 - Basic order confirmation and order history
 - Profile screen to edit customer name and delivery address
-- Empty states for cart, orders, and search results
+- Empty states for cart and orders
+- Search-results empty state with a button to clear filters
 
 ## Built with
 
