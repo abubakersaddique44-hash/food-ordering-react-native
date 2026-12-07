@@ -170,7 +170,7 @@ export default function App() {
       <View style={styles.foodGrid}>
         {visibleFoods.map((food) => <FoodCard key={food.id} food={food} onPress={setSelectedFood} onAdd={addToCart} />)}
       </View>
-      {visibleFoods.length === 0 && <View style={styles.emptyState}><Text style={styles.emptyEmoji}>🍽️</Text><Text style={styles.emptyTitle}>No dishes found</Text><Text style={styles.emptyText}>Try another search or category.</Text></View>}
+      {visibleFoods.length === 0 && <View style={styles.emptyState}><Text style={styles.emptyEmoji}>🍽️</Text><Text style={styles.emptyTitle}>No dishes found</Text><Text style={styles.emptyText}>Try another search or category.</Text><Pressable style={styles.primaryButton} onPress={() => { setCategory("All"); setSearch(""); }}><Text style={styles.primaryButtonText}>Clear filters</Text></Pressable></View>}
       <View style={styles.bottomSpace} />
     </ScrollView>
   );
