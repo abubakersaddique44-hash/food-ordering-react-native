@@ -230,7 +230,7 @@ export default function App() {
       <View style={styles.profileCard}>
         <Text style={styles.inputLabel}>Your name</Text><TextInput value={customerName} onChangeText={setCustomerName} placeholder="Enter your name" style={styles.formInput} />
         <Text style={styles.inputLabel}>Delivery address</Text><TextInput value={address} onChangeText={setAddress} placeholder="Enter your address" style={[styles.formInput, { minHeight: 76 }]} multiline />
-        <Pressable style={styles.primaryButton} onPress={() => Alert.alert('Profile saved', 'Your details have been saved on this device.')}><Text style={styles.primaryButtonText}>Save details</Text></Pressable>
+        <Pressable style={styles.primaryButton} onPress={() => Alert.alert('Profile saved', 'Your details are updated for this session.')}><Text style={styles.primaryButtonText}>Save details</Text></Pressable>
       </View>
       <Text style={styles.profileFoot}>BiteBox · Made for food lovers ❤️</Text>
     </ScrollView>
