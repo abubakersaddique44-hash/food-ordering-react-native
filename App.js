@@ -214,6 +214,7 @@ export default function App() {
             <Text style={styles.orderDate}>{order.date}</Text>
             <Text style={styles.orderDate}>Customer: {order.customerName}</Text>
             <Text style={styles.orderDate}>Delivery to: {order.address}</Text>
+            <Text style={styles.orderDate}>Items: {order.items.reduce((sum, item) => sum + item.qty, 0)}</Text>
             <Text style={styles.orderItems}>{order.items.map((i) => i.name + ' × ' + i.qty).join(', ')}</Text>
             <View style={styles.summaryDivider} />
             <View style={styles.orderBottom}><Text style={styles.foodPrice}>{money(order.total)}</Text><Text style={styles.orderPayment}>{order.payment}</Text></View>
