@@ -224,6 +224,18 @@ export default function App() {
     </ScrollView>
   );
 
+  const saveProfile = () => {
+    if (!customerName.trim()) {
+      Alert.alert('Name required', 'Please enter your name before saving your profile.');
+      return;
+    }
+    if (!address.trim()) {
+      Alert.alert('Address required', 'Please enter your delivery address before saving.');
+      return;
+    }
+    Alert.alert('Profile saved', 'Your details are updated for this session.');
+  };
+
   const renderProfile = () => (
     <ScrollView contentContainerStyle={styles.pageContent}>
       <Text style={styles.pageTitle}>My Profile 👤</Text>
@@ -231,7 +243,7 @@ export default function App() {
       <View style={styles.profileCard}>
         <Text style={styles.inputLabel}>Your name</Text><TextInput value={customerName} onChangeText={setCustomerName} placeholder="Enter your name" style={styles.formInput} />
         <Text style={styles.inputLabel}>Delivery address</Text><TextInput value={address} onChangeText={setAddress} placeholder="Enter your address" style={[styles.formInput, { minHeight: 76 }]} multiline />
-        <Pressable style={styles.primaryButton} onPress={() => Alert.alert('Profile saved', 'Your details are updated for this session.')}><Text style={styles.primaryButtonText}>Save details</Text></Pressable>
+        <Pressable style={styles.primaryButton} onPress={saveProfile}><Text style={styles.primaryButtonText}>Save details</Text></Pressable>
       </View>
       <Text style={styles.profileFoot}>BiteBox · Made for food lovers ❤️</Text>
     </ScrollView>
