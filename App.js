@@ -241,7 +241,7 @@ export default function App() {
       <Text style={styles.pageTitle}>My Profile 👤</Text>
       <View style={styles.profileHero}><View style={styles.profileAvatar}><Text style={{ fontSize: 34 }}>🙂</Text></View><Text style={styles.profileName}>{customerName || 'Welcome to BiteBox'}</Text><Text style={styles.profileCaption}>Your food, your way.</Text></View>
       <View style={styles.profileCard}>
-        <Text style={styles.inputLabel}>Your name</Text><TextInput value={customerName} onChangeText={setCustomerName} placeholder="Enter your name" style={styles.formInput} />
+        <Text style={styles.inputLabel}>Your name</Text><TextInput autoCapitalize="words" value={customerName} onChangeText={setCustomerName} placeholder="Enter your name" style={styles.formInput} />
         <Text style={styles.inputLabel}>Delivery address</Text><TextInput value={address} onChangeText={setAddress} placeholder="Enter your address" style={[styles.formInput, { minHeight: 76 }]} multiline />
         <Pressable style={styles.primaryButton} onPress={saveProfile}><Text style={styles.primaryButtonText}>Save details</Text></Pressable>
       </View>
@@ -301,7 +301,7 @@ export default function App() {
             <View style={styles.sheetHandle} />
             <View style={styles.checkoutHeading}><Text style={styles.pageTitle}>Checkout</Text><Pressable onPress={() => setCheckoutVisible(false)}><Text style={styles.modalCloseText}>✕</Text></Pressable></View>
             <Text style={styles.inputLabel}>Customer name</Text>
-            <TextInput value={customerName} onChangeText={setCustomerName} style={styles.formInput} placeholder="Enter your name" />
+            <TextInput autoCapitalize="words" value={customerName} onChangeText={setCustomerName} style={styles.formInput} placeholder="Enter your name" />
             <Text style={styles.inputLabel}>Delivery address</Text>
             <TextInput value={address} onChangeText={setAddress} style={styles.formInput} multiline />
             <Text style={styles.inputLabel}>Payment method</Text>
