@@ -138,7 +138,7 @@ export default function App() {
       </View>
       <View style={styles.searchBox}>
         <Text style={styles.searchIcon}>⌕</Text>
-        <TextInput value={search} onChangeText={setSearch} placeholder="Search food or restaurants..." placeholderTextColor="#A5A5A5" style={styles.searchInput} />
+        <TextInput autoCapitalize="none" autoCorrect={false} returnKeyType="search" value={search} onChangeText={setSearch} placeholder="Search food or restaurants..." placeholderTextColor="#A5A5A5" style={styles.searchInput} />
         {!!search && <Pressable onPress={() => setSearch('')}><Text style={styles.clearSearch}>✕</Text></Pressable>}
       </View>
       <View style={styles.banner}>
